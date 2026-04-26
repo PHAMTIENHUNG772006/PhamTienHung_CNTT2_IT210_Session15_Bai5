@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Giỏ hàng</title>
+</head>
+<body>
+
+<h2>Giỏ hàng</h2>
+
+
+<div style="color: green" th:if="${success}" th:text="${success}"></div>
+<div style="color: red" th:if="${error}" th:text="${error}"></div>
+
+<form th:action="@{/cart/apply-voucher}" method="post">
+    <input type="hidden" name="userId" value="1"/>
+
+    <label>Nhập mã giảm giá:</label>
+    <input type="text" name="code" placeholder="VD: IPHONE_1K"/>
+
+    <button type="submit">Áp dụng</button>
+</form>
+
+</body>
+</html>
